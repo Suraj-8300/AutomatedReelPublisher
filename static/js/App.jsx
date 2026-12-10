@@ -57,20 +57,29 @@ function App() {
         return () => clearInterval(interval);
     }, []);
 
-    // Poll generation status
+    // Poll generation status with AbortController
     useEffect(() => {
+        const controller = new AbortController();
         const pollGen = async () => {
             if (document.hidden) return;
             try {
-                const res = await fetch("/api/generate/status");
+                const res = await fetch("/api/generate/status", { signal: controller.signal });
                 const data = await res.json();
                 setGenState(data);
                 setIsGenerating(data.is_generating);
                 if (data.is_generating) {
                     refreshData();
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (e.name !== 'AbortError') console.error(e);
+            }
         };
+        const intv = setInterval(pollGen, 2500);
+        return () => {
+            clearInterval(intv);
+            controller.abort();
+        };
+    }, []);
         const intv = setInterval(pollGen, 2500);
         return () => clearInterval(intv);
     }, []);
