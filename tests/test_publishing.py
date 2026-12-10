@@ -127,7 +127,7 @@ class TestDirectPublishing(unittest.TestCase):
         dummy_video = OUTPUT_DIR / f"test_lifecycle_reel_{unique_suffix}.mp4"
         dummy_companion = OUTPUT_DIR / f"test_lifecycle_reel_{unique_suffix}.json"
         dummy_video.write_text("dummy video content")
-        dummy_companion.write_text("{\"title\": \"test\"}")
+        dummy_companion.write_text('{"title": "test"}')
 
         try:
             mock_pipeline_res = {"success": True, "media_id": "m123", "permalink": "https://instagram.com/reel/m123"}
