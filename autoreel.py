@@ -314,8 +314,15 @@ def publish_direct(
         }
         history.insert(0, entry)
         import json
-        with open(history_file, "w", encoding="utf-8") as f:
-            json.dump(history, f, indent=2)
+        import tempfile
+        
+        # Atomic write pattern using a temporary file in the same directory
+        history_dir = history_file.parent
+        history_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile('w', dir=history_dir, delete=False, encoding='utf-8') as tf:
+            json.dump(history, tf, indent=2)
+            temp_name = tf.name
+        os.replace(temp_name, history_file)
 
     print("\n✅ Publishing process finished.\n")
     return final_path
