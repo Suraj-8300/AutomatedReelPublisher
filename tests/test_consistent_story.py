@@ -58,14 +58,17 @@ class TestConsistentStory(unittest.TestCase):
         test_img_path = CACHE_DIR / "test_master_frame.jpg"
         im = Image.new("RGB", (TARGET_WIDTH, TARGET_HEIGHT), color=(50, 100, 200))
         im.save(test_img_path, "JPEG")
+        self.addCleanup(lambda: test_img_path.unlink(missing_ok=True))
 
         medium_crop = ConsistentStoryEngine.create_cinematic_crop(test_img_path, crop_type="medium")
         self.assertTrue(medium_crop.exists())
+        self.addCleanup(lambda: medium_crop.unlink(missing_ok=True))
         with Image.open(medium_crop) as im_m:
             self.assertEqual(im_m.size, (TARGET_WIDTH, TARGET_HEIGHT))
 
         close_up_crop = ConsistentStoryEngine.create_cinematic_crop(test_img_path, crop_type="close_up")
         self.assertTrue(close_up_crop.exists())
+        self.addCleanup(lambda: close_up_crop.unlink(missing_ok=True))
         with Image.open(close_up_crop) as im_c:
             self.assertEqual(im_c.size, (TARGET_WIDTH, TARGET_HEIGHT))
 
