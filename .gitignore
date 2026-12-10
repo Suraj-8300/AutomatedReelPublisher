@@ -5,6 +5,10 @@
 client_secret*.json
 *token*.json
 *.pickle
+*.pem
+*.key
+id_rsa
+id_ed25519
 
 # Virtual Environment & Python Cache
 venv/
