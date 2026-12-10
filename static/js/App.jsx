@@ -51,13 +51,16 @@ function App() {
 
     useEffect(() => {
         refreshData();
-        const interval = setInterval(refreshData, 8000);
+        const interval = setInterval(() => {
+            if (!document.hidden) refreshData();
+        }, 8000);
         return () => clearInterval(interval);
     }, []);
 
     // Poll generation status
     useEffect(() => {
         const pollGen = async () => {
+            if (document.hidden) return;
             try {
                 const res = await fetch("/api/generate/status");
                 const data = await res.json();
