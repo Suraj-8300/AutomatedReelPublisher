@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install Python requirements securely
 COPY requirements.txt .
-RUN pip install --no-cache-dir --require-hashes -r requirements.txt || pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 
 # Ensure working queue directories exist first for better layer caching
 RUN mkdir -p cache output reels_inbox reels_processing reels_archive reels_failed
