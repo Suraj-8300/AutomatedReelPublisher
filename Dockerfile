@@ -16,7 +16,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-dejavu-core \
     openssh-client \
     curl \
-    build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python requirements securely
