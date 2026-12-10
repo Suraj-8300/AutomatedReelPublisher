@@ -37,6 +37,7 @@ reels_archive/*
 !reels_archive/.gitkeep
 reels_failed/*
 !reels_failed/.gitkeep
+*.log
 
 # Large Media & Scratch Audio
 *.mp4
