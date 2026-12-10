@@ -89,6 +89,9 @@ class ConsistentStoryEngine:
                 resp = requests.get(url, headers=BROWSER_HEADERS, timeout=40)
                 if resp.status_code == 200 and len(resp.content) > 10000:
                     img = Image.open(BytesIO(resp.content))
+                    # Guard against decompression bombs
+                    if img.width > 8192 or img.height > 8192:
+                        raise ValueError("Image dimensions exceed maximum allowed bounds.")
                     if img.mode != "RGB":
                         img = img.convert("RGB")
                     img = fit_to_vertical(img, TARGET_WIDTH, TARGET_HEIGHT)
