@@ -123,8 +123,10 @@ class TestDirectPublishing(unittest.TestCase):
         from video.config import OUTPUT_DIR, PUBLISHED_DIR
         from autoreel import publish_direct
 
-        dummy_video = OUTPUT_DIR / "test_lifecycle_reel_123.mp4"
-        dummy_companion = OUTPUT_DIR / "test_lifecycle_reel_123.json"
+        import uuid
+        unique_suffix = uuid.uuid4().hex[:8]
+        dummy_video = OUTPUT_DIR / f"test_lifecycle_reel_{unique_suffix}.mp4"
+        dummy_companion = OUTPUT_DIR / f"test_lifecycle_reel_{unique_suffix}.json"
         dummy_video.write_text("dummy video content")
         dummy_companion.write_text("{\"title\": \"test\"}")
 
