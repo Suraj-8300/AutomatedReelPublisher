@@ -161,8 +161,8 @@ class TestDirectPublishing(unittest.TestCase):
                     h = [item for item in h if not item.get("filename", "").startswith("test_")]
                     with open(history_file, "w") as f:
                         json.dump(h, f, indent=2)
-                except Exception:
-                    pass
+                except (IOError, OSError, ValueError):
+                    raise
 
 
 if __name__ == "__main__":
