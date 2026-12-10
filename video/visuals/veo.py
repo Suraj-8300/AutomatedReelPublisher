@@ -128,7 +128,8 @@ class VeoVideoEngine:
 
         try:
             with urllib.request.urlopen(req, timeout=120) as resp, open(out_file, "wb") as f:
-                f.write(resp.read())
+                while chunk := resp.read(8192):
+                    f.write(chunk)
             if out_file.exists() and out_file.stat().st_size > 20000:
                 print(f"✅ Generated Pollinations AI video: {out_file.name}")
                 return out_file
