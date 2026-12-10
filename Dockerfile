@@ -27,7 +27,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Ensure working queue directories exist first for better layer caching
 RUN mkdir -p cache output reels_inbox reels_processing reels_archive reels_failed
 
-# Copy application files
+# Copy application files and set ownership
 COPY --chown=user:user . .
 
 # Ensure working queue directories exist with correct permissions
