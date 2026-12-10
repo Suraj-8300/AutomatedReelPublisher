@@ -148,7 +148,7 @@ class TestDirectPublishing(unittest.TestCase):
 
         finally:
             # Cleanup test files
-            for p in [dummy_video, dummy_companion, PUBLISHED_DIR / "test_lifecycle_reel_123.mp4", PUBLISHED_DIR / "test_lifecycle_reel_123.json"]:
+            for p in [dummy_video, dummy_companion, PUBLISHED_DIR / f"test_lifecycle_reel_{unique_suffix}.mp4", PUBLISHED_DIR / f"test_lifecycle_reel_{unique_suffix}.json"]:
                 if p.exists():
                     p.unlink()
             # Clean test entries from published_history.json
