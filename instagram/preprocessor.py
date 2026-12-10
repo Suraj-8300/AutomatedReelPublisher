@@ -38,8 +38,9 @@ class VideoPreprocessor:
         Required by Meta Graph API for non-blocking stream ingestion.
         """
         try:
+            file_size = filepath.stat().st_size
             with open(filepath, "rb") as f:
-                while True:
+                while f.tell() < file_size:
                     header = f.read(8)
                     if len(header) < 8:
                         break
@@ -56,7 +57,7 @@ class VideoPreprocessor:
                         size = struct.unpack(">Q", extended)[0] - 16
                     else:
                         size -= 8
-                    if size < 0:
+                    if size < 0 or f.tell() + size > file_size:
                         break
                     f.seek(size, 1)
         except Exception:
