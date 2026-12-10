@@ -48,10 +48,13 @@ reels_failed/*
 *.wav
 *.m4a
 
-# OS & Editor
+# OS, Editor & Logs
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
 .git/
+*.log
+*.tmp
+*.bak
 
