@@ -23,15 +23,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Ensure working queue directories exist first for better layer caching
-RUN mkdir -p cache output reels_inbox reels_processing reels_archive reels_failed
-
 # Copy application files and set ownership
 COPY --chown=user:user . .
 
 # Ensure working queue directories exist with correct permissions
 RUN mkdir -p cache output reels_inbox reels_processing reels_archive reels_failed \
-    && chown -R user:user $HOME/app
+    && chown -R user:user cache output reels_inbox reels_processing reels_archive reels_failed
 
 # Switch to non-root user
 USER user
