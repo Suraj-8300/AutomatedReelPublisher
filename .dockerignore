@@ -5,6 +5,14 @@
 client_secret*.json
 *token*.json
 *.pickle
+*.pem
+*.key
+id_rsa
+id_ed25519
+.netrc
+.npmrc
+.aws/
+.gcp/
 
 # Virtual Environment & Python Cache
 venv/
