@@ -144,7 +144,7 @@ class TestDirectPublishing(unittest.TestCase):
                 self.assertFalse(dummy_video.exists(), "Original video should be removed from output/")
                 self.assertTrue(final_path.exists(), "Video must exist in destination")
                 self.assertEqual(final_path.parent.resolve(), PUBLISHED_DIR.resolve())
-                self.assertTrue((PUBLISHED_DIR / "test_lifecycle_reel_123.json").exists(), "Companion metadata should move")
+                self.assertTrue((PUBLISHED_DIR / f"test_lifecycle_reel_{unique_suffix}.json").exists(), "Companion metadata should move")
 
         finally:
             # Cleanup test files
