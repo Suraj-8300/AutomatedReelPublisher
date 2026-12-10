@@ -28,6 +28,7 @@ COPY --chown=user:user . .
 
 # Ensure working queue directories exist with correct permissions
 RUN mkdir -p cache output reels_inbox reels_processing reels_archive reels_failed \
+    && chmod -R 700 cache output reels_inbox reels_processing reels_archive reels_failed \
     && chown -R user:user cache output reels_inbox reels_processing reels_archive reels_failed
 
 # Switch to non-root user
