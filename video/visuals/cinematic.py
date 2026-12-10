@@ -95,7 +95,8 @@ class CinematicEngine:
         for attempt in range(retries):
             try:
                 resp = requests.get(url, headers=BROWSER_HEADERS, timeout=35)
-                if resp.status_code == 200 and len(resp.content) > 10000:
+                if resp.status_code == 200 and 10000 < len(resp.content) < 15 * 1024 * 1024:
+                    Image.MAX_IMAGE_PIXELS = 25 * 1024 * 1024
                     img = Image.open(BytesIO(resp.content))
                     if img.mode != "RGB":
                         img = img.convert("RGB")
