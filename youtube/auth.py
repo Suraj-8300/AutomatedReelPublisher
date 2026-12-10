@@ -28,9 +28,12 @@ from .config import (
     REDIRECT_URI
 )
 
+import threading
+
 class OAuthCallbackHandler(BaseHTTPRequestHandler):
     """Temporary local HTTP handler for OAuth callback at /auth/youtube/callback."""
 
+    _lock = threading.Lock()
     flow: Optional[Flow] = None
     auth_code: Optional[str] = None
     last_path: Optional[str] = None
