@@ -227,7 +227,7 @@ class YouTubeAuthenticator:
 
             def _listener():
                 try:
-                    server = HTTPServer(("0.0.0.0", REDIRECT_PORT), OAuthCallbackHandler)
+                    server = HTTPServer(("127.0.0.1", REDIRECT_PORT), OAuthCallbackHandler)
                     server.timeout = 2.0
                     import time
                     start = time.time()
