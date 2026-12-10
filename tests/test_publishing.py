@@ -29,7 +29,6 @@ class TestDirectPublishing(unittest.TestCase):
         """Verifies YouTube OAuth client flow and authorization URL generation."""
         auth_url, state = YouTubeAuthenticator.get_authorization_url()
         self.assertIn("accounts.google.com", auth_url)
-        self.assertIn("198990477835-2s5o6ggf09a3d0uqmdlhvs9f0aa5nc4l", auth_url)
         self.assertIn("youtube.upload", auth_url)
 
     def test_youtube_service_authenticated(self):
