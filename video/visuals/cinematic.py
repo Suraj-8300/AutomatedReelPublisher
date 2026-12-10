@@ -96,8 +96,9 @@ class CinematicEngine:
             try:
                 resp = requests.get(url, headers=BROWSER_HEADERS, timeout=35)
                 if resp.status_code == 200 and 10000 < len(resp.content) < 15 * 1024 * 1024:
-                    Image.MAX_IMAGE_PIXELS = 25 * 1024 * 1024
-                    img = Image.open(BytesIO(resp.content))
+                    with Image.open(BytesIO(resp.content)) as img:
+                        if img.mode != "RGB":
+                            img = img.convert("RGB")
                     if img.mode != "RGB":
                         img = img.convert("RGB")
                     img = fit_to_vertical(img, width, height)
