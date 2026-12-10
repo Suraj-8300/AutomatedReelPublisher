@@ -111,7 +111,8 @@ class VeoVideoEngine:
         if not key:
             return None
 
-        out_file = output_path or (_VEO_CACHE / f"pollin_vid_{abs(hash(prompt)) % 10000000}.mp4")
+        clean_key = hashlib.md5(prompt.encode()).hexdigest()[:12]
+        out_file = output_path or (_VEO_CACHE / f"pollin_vid_{clean_key}.mp4")
         if out_file.exists() and out_file.stat().st_size > 50000:
             return out_file
 
