@@ -51,7 +51,7 @@ def _call_gemini(prompt: str, temperature: float = 0.7) -> str:
             )
             return response.text.strip()
         except Exception as e:
-            last_err = e
+            last_err = str(e)
             # Try without response_mime_type on same model
             try:
                 response = client.models.generate_content(
@@ -66,7 +66,7 @@ def _call_gemini(prompt: str, temperature: float = 0.7) -> str:
             except Exception:
                 continue
 
-    raise RuntimeError(f"All Gemini models in cascade failed. Last error: {last_err}")
+    raise RuntimeError("All Gemini models in cascade failed.")
 
 
 def _extract_json(text: str) -> Dict:
