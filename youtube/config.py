@@ -39,9 +39,10 @@ YOUTUBE_SCOPES = [
 ]
 
 # Redirect URI configured in Google Cloud Console
-REDIRECT_PORT = 8000
-REDIRECT_PATH = "/auth/youtube/callback"
-REDIRECT_URI = f"http://localhost:{REDIRECT_PORT}{REDIRECT_PATH}"
+REDIRECT_PORT = int(os.getenv("YOUTUBE_REDIRECT_PORT", 8000))
+REDIRECT_PATH = os.getenv("YOUTUBE_REDIRECT_PATH", "/auth/youtube/callback")
+REDIRECT_HOST = os.getenv("YOUTUBE_REDIRECT_HOST", "localhost")
+REDIRECT_URI = f"http://{REDIRECT_HOST}:{REDIRECT_PORT}{REDIRECT_PATH}"
 
 # YouTube Default Settings
 DEFAULT_PRIVACY_STATUS = os.getenv("YOUTUBE_PRIVACY_STATUS", "public")
