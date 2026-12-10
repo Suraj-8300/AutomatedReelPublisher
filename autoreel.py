@@ -16,7 +16,10 @@ if _venv_python.exists() and sys.prefix != str(_venv_dir):
     if os.environ.get("_AUTOREEL_VENV_ACTIVE") != "1":
         os.environ["_AUTOREEL_VENV_ACTIVE"] = "1"
         try:
-            os.execv(str(_venv_python), [str(_venv_python)] + sys.argv)
+            # Ensure venv python path is absolute and within PROJECT_ROOT bounds
+            resolved_python = _venv_python.resolve()
+            if str(resolved_python).startswith(str(PROJECT_ROOT.resolve())):
+                os.execv(str(resolved_python), [str(resolved_python)] + sys.argv)
         except Exception:
             pass
 
