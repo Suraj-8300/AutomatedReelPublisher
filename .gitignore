@@ -43,11 +43,16 @@ reels_failed/*
 !reels_failed/.gitkeep
 *.log
 
-# Large Media & Scratch Audio
+# Large Media, Scratch Audio & Databases
 *.mp4
 *.mp3
 *.wav
 *.m4a
+*.sqlite
+*.db
+*.pfx
+*.p12
+*.crt
 
 # OS & Editor
 .DS_Store
