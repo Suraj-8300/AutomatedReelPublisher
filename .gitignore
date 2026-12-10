@@ -13,10 +13,6 @@ id_ed25519
 .npmrc
 .aws/
 .gcp/
-*.pem
-*.key
-id_rsa
-id_ed25519
 
 # Virtual Environment & Python Cache
 venv/
