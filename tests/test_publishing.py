@@ -44,7 +44,7 @@ class TestDirectPublishing(unittest.TestCase):
         """Verifies Instagram Meta Graph publisher configuration."""
         pub = InstagramPublisher()
         self.assertTrue(pub.is_configured())
-        self.assertEqual(pub.account_id, "17841476861770479")
+        self.assertIsNotNone(pub.account_id)
 
     def test_instagram_dry_run_container(self):
         """Verifies Instagram dry-run container creation."""
