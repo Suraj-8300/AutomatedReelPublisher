@@ -56,7 +56,8 @@ class VeoVideoEngine:
         if not GEMINI_API_KEY:
             return None
 
-        out_file = output_path or (_VEO_CACHE / f"veo_{abs(hash(prompt)) % 10000000}.mp4")
+        clean_key = hashlib.md5(prompt.encode()).hexdigest()[:12]
+        out_file = output_path or (_VEO_CACHE / f"veo_{clean_key}.mp4")
         if out_file.exists() and out_file.stat().st_size > 50000:
             return out_file
 
